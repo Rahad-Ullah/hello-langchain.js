@@ -1,0 +1,19 @@
+import { ChatGoogle } from "@langchain/google";
+
+// Initialize the model
+const model = new ChatGoogle({
+  model: "gemini-3.5-flash-lite",
+  temperature: 0,
+});
+
+// Send a message
+const response = await model.invoke([
+  { role: "system", content: "You are a helpful coding assistant" },
+  {
+    role: "human",
+    content: "Explain closures in JavaScript in two sentences.",
+  },
+]);
+
+console.log(response.text);
+console.log(response);
