@@ -7,7 +7,16 @@ const model = new ChatGoogle({
 });
 
 // Send a message
-const response = await model.invoke([
+// const response = await model.invoke([
+//   { role: "system", content: "You are a helpful coding assistant" },
+//   {
+//     role: "human",
+//     content: "Explain closures in JavaScript in two sentences.",
+//   },
+// ]);
+
+// Stream a response
+const stream = await model.stream([
   { role: "system", content: "You are a helpful coding assistant" },
   {
     role: "human",
@@ -15,5 +24,6 @@ const response = await model.invoke([
   },
 ]);
 
-console.log(response.text);
-console.log(response);
+for await (const chunk of stream) {
+  process.stdout.write(chunk.content);
+}
